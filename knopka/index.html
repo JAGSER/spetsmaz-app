@@ -51,18 +51,18 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;font-weight:8
 .pk{position:absolute;right:42px;bottom:57px;width:56px;height:56px;overflow:hidden}
 .pk .ch{width:56px;height:56px;animation:peek 5s infinite}
 @keyframes peek{0%,50%,100%{transform:translateY(60px)}60%,88%{transform:translateY(4px)}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes shine{0%,65%{left:-70px}100%{left:120%}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes bub{0%,20%{opacity:0;transform:translateY(6px)}38%,80%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-3px)}}
-@keyframes wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.v2 .bt{animation:pulse 3.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.v2 .bt{animation:pulse 1.8s cubic-bezier(.45,0,.55,1) infinite}
 .sh2{position:absolute;top:0;bottom:0;width:38px;background:rgba(255,255,255,.5);transform:skewX(-20deg);animation:shine 3.4s infinite}
 .bd{position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--acc);font-size:13px;font-weight:800;display:grid;place-items:center;border:2px solid var(--acc);animation:bob 1.4s infinite}
-.fl{position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;animation:bob2 4s cubic-bezier(.45,0,.55,1) infinite;cursor:pointer}
-.fl .ch{width:48px;height:48px;animation:wave 4s cubic-bezier(.45,0,.55,1) infinite}
-.bb{position:absolute;right:88px;bottom:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:14px;font-weight:700;animation:bub 7s ease-in-out infinite;white-space:nowrap}
+.fl{position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;animation:bob2 2.2s cubic-bezier(.45,0,.55,1) infinite;cursor:pointer}
+.fl .ch{width:48px;height:48px;animation:wave 2.2s cubic-bezier(.45,0,.55,1) infinite}
+.bb{position:absolute;right:88px;bottom:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:14px;font-weight:700;animation:bub 6s ease-in-out infinite;white-space:nowrap}
 .po{position:absolute;right:-290px;bottom:14px;width:260px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px;transition:right .5s cubic-bezier(.2,.8,.2,1);display:flex;gap:10px;align-items:center}
 .po.on{right:14px}
 .po .bt{position:static;margin-top:6px;padding:8px 14px;font-size:13px}
