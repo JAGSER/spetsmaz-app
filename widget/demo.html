@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Кнопка на сайт</title>
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f6f4f1;color:#1b1a19}main{max-width:900px;margin:0 auto;padding:30px 20px 200px}.ph{height:14px;border-radius:7px;background:#e6e1dc;margin:16px 0}nav a{margin-right:14px;color:#1b1a19}</style>
+<main><nav><a href="?site=spetzmaz">Спецмазь</a><a href="?site=shuster">Доктор Шустер</a></nav><h1 id="h"></h1><p>Так кнопка будет выглядеть на сайте. Она висит в правом нижнем углу на всех страницах.</p>
+<div class="ph" style="width:80%"></div><div class="ph" style="width:65%"></div><div class="ph" style="width:72%"></div><div class="ph" style="width:50%"></div></main>
+<script>const s=new URLSearchParams(location.search).get('site')==='shuster'?'shuster':'spetzmaz';document.getElementById('h').textContent=s==='shuster'?'Доктор Шустер':'Спецмазь';try{sessionStorage.removeItem('spk_pop')}catch(e){}
+const x=document.createElement('script');x.src='knopka.js';x.dataset.site=s;x.dataset.href='https://shuster.pomoshnik.ai/?mode='+(s==='shuster'?'mood':'health');document.body.appendChild(x)</script>
