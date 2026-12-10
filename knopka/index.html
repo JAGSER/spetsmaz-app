@@ -49,7 +49,6 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;font-weight:8
 .bt{position:absolute;right:14px;bottom:14px;border:0;border-radius:26px;padding:12px 18px;font:700 14px Manrope,sans-serif;color:#fff;background:var(--acc);display:flex;align-items:center;gap:8px;overflow:hidden;cursor:pointer;white-space:nowrap}
 .ch{width:46px;height:46px;object-fit:contain;display:block}
 .pk{position:absolute;right:42px;bottom:57px;width:56px;height:56px;overflow:hidden}
-.pk .ch{width:56px;height:56px;animation:peek 5s infinite}
 @keyframes peek{0%,50%,100%{transform:translateY(60px)}60%,88%{transform:translateY(4px)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes shine{0%,65%{left:-70px}100%{left:120%}}
@@ -68,6 +67,18 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;font-weight:8
 .po .bt{position:static;margin-top:6px;padding:8px 14px;font-size:13px}
 .px{align-self:flex-start;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;width:30px;height:30px}
 .rp{border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Manrope,sans-serif;border-radius:16px;padding:6px 12px;cursor:pointer;position:absolute;right:12px;top:12px}
+.hd{position:relative;width:56px;animation:peek 5s infinite}
+.hd img{position:absolute;display:block}
+.hd .eb{left:0;top:0;width:100%;height:100%}
+.hd .ee{animation:look 5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes look{0%,55%{transform:translate(0,0)}63%,70%{transform:translate(-1.6px,.3px)}77%,84%{transform:translate(1.6px,.3px)}90%,100%{transform:translate(0,0)}}
+.v5 .fl{animation:none;overflow:visible}
+.v5 .fl::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--acc);animation:ring 3.2s ease-out infinite}
+.v5 .fl .ch{animation:hop 3.2s cubic-bezier(.3,0,.3,1) infinite;transform-origin:50% 90%}
+@keyframes ring{0%{transform:scale(1);opacity:.7}60%,100%{transform:scale(1.55);opacity:0}}
+@keyframes hop{0%,40%,100%{transform:translateY(0) scale(1)}10%{transform:translateY(1px) scale(1.06,.94)}22%{transform:translateY(-7px) scale(.97,1.03)}32%{transform:translateY(0) scale(1.03,.97)}}
+.v5 .bb{animation:bub2 6.4s cubic-bezier(.3,0,.3,1) infinite;transform-origin:100% 50%}
+@keyframes bub2{0%,8%{opacity:0;transform:translateX(16px) scale(.85)}18%,80%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateX(10px) scale(.92)}}
 </style>
 <div class="grid" id="grid"></div>
 
@@ -85,10 +96,13 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;font-weight:8
 {
 const PANDA=`<img class="ch" src="panda.png" alt="">`;
 const MAN=`<img class="ch" src="man_r.png" alt="">`,MAN1=`<img class="ch" src="man.png" alt="">`;
+const EY={man:[[31.15,44.19,8.2,11.63],[61.2,45.35,8.2,11.05]],panda:[[23.44,42.19,16.41,17.97],[60.94,42.19,15.62,17.97]]};
+const AR={man:"183/172",panda:"1/1"};
+const HEAD=n=>`<div class="hd" style="aspect-ratio:${AR[n]};margin-top:${n=="man"?2:0}px"><img class="eb" src="${n}_ne.png" alt="">${EY[n].map((e,i)=>`<img class="ee" src="${n}_e${i+1}.png" alt="" style="left:${e[0]}%;top:${e[1]}%;width:${e[2]}%;height:${e[3]}%">`).join('')}</div>`;
 const T={sp:{who:'Спецмазь',cta:'Советы и игры',prize:'Сыграй и получи скидку до 15%',game:'Игры с призами',news:'Новые советы',hint:'Где болит? Подскажу!',pop:'Крутани колесо и забери подарок',ch:MAN},
          sh:{who:'Доктор Шустер',cta:'Советы и игры',prize:'Сыграй и получи скидку до 15%',game:'Игры с призами',news:'Новые советы',hint:'Что к чаю? Подскажу!',pop:'Крутани колесо и забери подарок',ch:PANDA}};
 const V=[
- ['Персонаж выглядывает из-за кнопки','Раз в несколько секунд герой показывается над кнопкой. Движение замечают краем глаза.',t=>`<div class="pk">${t.ch===MAN?MAN1:t.ch}</div><button class="bt">${t.cta}</button>`],
+ ['Персонаж выглядывает из-за кнопки','Раз в несколько секунд герой показывается над кнопкой. Движение замечают краем глаза.',t=>`<div class="pk">${HEAD(t.ch===MAN?'man':'panda')}</div><button class="bt">${t.cta}</button>`],
  ['Обещание приза и мягкое дыхание','Кнопка слегка увеличивается и обещает скидку. На выгоду нажимают чаще всего.',t=>`<button class="bt">${t.prize}</button>`],
  ['Блик пробегает по кнопке','Раз в 3 секунды по кнопке скользит блик, как по стеклу. Спокойно и заметно.',t=>`<button class="bt"><span class="sh2"></span>${t.game}</button>`],
  ['Метка, как уведомление','Маленький счётчик новых советов. Рука сама тянется его открыть.',t=>`<button class="bt" style="overflow:visible">${t.news}<span class="bd">3</span></button>`],
