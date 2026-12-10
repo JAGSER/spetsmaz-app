@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Варианты кнопки для сайта</title>
+<meta name="claude:search" content="Страница выбора варианта кнопки, которая ведёт с сайта бренда в приложение с советами и играми. Шесть живых анимированных вариантов на условной странице сайта, переключатель между двумя брендами и отметка понравившихся вариантов.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбная витрина для клиента, коротко и понятно
+   IDEA: стенд с образцами кнопок, как каталог фурнитуры
+   PICTURE: живые мини-страницы сайта с анимированной кнопкой
+   COLOUR and TYPE: цвет бренда (красный Спецмази / зелёный Шустера), Manrope
+   LAYOUT: шапка с переключателем, сетка карточек, внизу итог выбора */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141313);--card:light-dark(#fff,#1e1d1c);--ink:light-dark(#1b1a19,#f2efec);--mut:light-dark(#6b6662,#b3ada8);--line:light-dark(#e6e1dc,#2e2c2a);--ph:light-dark(#ece8e3,#2a2826);--acc:#D7141A;--acc2:#a50e12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.sh{--acc:#1E7A45;--acc2:#145a32}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 18px}
+.sw{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:4px}
+.sw button{border:0;background:none;color:var(--ink);font:700 15px Manrope,sans-serif;padding:11px 22px;border-radius:26px;cursor:pointer;min-height:44px}
+.sw button.on{background:var(--acc);color:#fff}
+</style>
+<div class="top">
+<h1>Какая кнопка будет вести в приложение?</h1>
+<p class="lead">Кнопка стоит на вашем сайте и ведёт на страницу "Советы и игры". Здесь шесть вариантов, как она может привлекать внимание. Посмотрите их в цветах каждого бренда и отметьте понравившиеся, можно несколько.</p>
+<div class="sw" role="tablist"><button class="on" data-b="sp">Спецмазь</button><button data-b="sh">Доктор Шустер</button></div>
+</div>
+
+<style>
+.grid{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.c.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.c h3{margin:0;font-size:18px;line-height:1.25}
+.c p{margin:0;color:var(--mut);font-size:14.5px}
+.pick{align-self:flex-start;border:1.5px solid var(--acc);background:none;color:var(--acc);font:700 15px Manrope,sans-serif;border-radius:22px;padding:10px 18px;cursor:pointer;min-height:44px}
+.c.sel .pick{background:var(--acc);color:#fff}
+.pg{position:relative;height:230px;border-radius:12px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.ln{height:10px;border-radius:5px;background:var(--ph);margin:14px 16px 0}
+.ln.h{height:16px;width:45%;margin-top:18px}
+.bt{position:absolute;right:14px;bottom:14px;border:0;border-radius:26px;padding:12px 18px;font:700 14px Manrope,sans-serif;color:#fff;background:var(--acc);display:flex;align-items:center;gap:8px;overflow:hidden;cursor:pointer;white-space:nowrap}
+.ch{width:46px;height:46px;object-fit:contain;display:block}
+.pk{position:absolute;right:42px;bottom:57px;width:56px;height:56px;overflow:hidden}
+.pk .ch{width:56px;height:56px;animation:peek 5s infinite}
+@keyframes peek{0%,50%,100%{transform:translateY(60px)}60%,88%{transform:translateY(4px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes shine{0%,65%{left:-70px}100%{left:120%}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bub{0%,25%{opacity:0;transform:translateY(8px)}33%,85%{opacity:1;transform:none}93%,100%{opacity:0}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-10deg)}}
+.v2 .bt{animation:pulse 1.8s infinite}
+.sh2{position:absolute;top:0;bottom:0;width:38px;background:rgba(255,255,255,.5);transform:skewX(-20deg);animation:shine 3.4s infinite}
+.bd{position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;border-radius:12px;background:#fff;color:var(--acc);font-size:13px;font-weight:800;display:grid;place-items:center;border:2px solid var(--acc);animation:bob 1.4s infinite}
+.fl{position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;animation:bob 2.2s infinite;cursor:pointer}
+.fl .ch{width:48px;height:48px;animation:wave 1.8s infinite}
+.bb{position:absolute;right:88px;bottom:30px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:14px;font-weight:700;animation:bub 6s infinite;white-space:nowrap}
+.po{position:absolute;right:-290px;bottom:14px;width:260px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px;transition:right .5s cubic-bezier(.2,.8,.2,1);display:flex;gap:10px;align-items:center}
+.po.on{right:14px}
+.po .bt{position:static;margin-top:6px;padding:8px 14px;font-size:13px}
+.px{align-self:flex-start;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;width:30px;height:30px}
+.rp{border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px Manrope,sans-serif;border-radius:16px;padding:6px 12px;cursor:pointer;position:absolute;right:12px;top:12px}
+</style>
+<div class="grid" id="grid"></div>
+
+<style>
+.sum{max-width:1240px;margin:0 auto 40px;padding:0 max(5vw,16px)}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.sum b{font-size:18px}
+.cp{border:0;background:var(--acc);color:#fff;font:700 15px Manrope,sans-serif;border-radius:22px;padding:12px 20px;cursor:pointer;min-height:44px}
+.note{color:var(--mut);font-size:13px;margin:10px 4px 0}
+</style>
+<div class="sum"><div><span><b id="st">Пока ничего не отмечено</b><br><span id="st2" style="color:var(--mut);font-size:14.5px">Отметьте варианты кнопкой "Нравится"</span></span><button class="cp" id="cp">Скопировать выбор</button></div>
+<p class="note">Надписи на кнопках здесь для примера, текст можно поменять. Варианты можно совмещать.</p></div>
+
+<script>
+{
+const PANDA=`<img class="ch" src="panda.png" alt="">`;
+const MAN=`<img class="ch" src="man.png" alt="">`;
+const T={sp:{who:'Спецмазь',cta:'Советы и игры',prize:'Сыграй и получи скидку до 15%',game:'Игры с призами',news:'Новые советы',hint:'Где болит? Подскажу!',pop:'Крутани колесо и забери подарок',ch:MAN},
+         sh:{who:'Доктор Шустер',cta:'Советы и игры',prize:'Сыграй и получи скидку до 15%',game:'Игры с призами',news:'Новые советы',hint:'Что к чаю? Подскажу!',pop:'Крутани колесо и забери подарок',ch:PANDA}};
+const V=[
+ ['Персонаж выглядывает из-за кнопки','Раз в несколько секунд герой показывается над кнопкой. Движение замечают краем глаза.',t=>`<div class="pk">${t.ch}</div><button class="bt">${t.cta}</button>`],
+ ['Обещание приза и мягкое дыхание','Кнопка слегка увеличивается и обещает скидку. На выгоду нажимают чаще всего.',t=>`<button class="bt">${t.prize}</button>`],
+ ['Блик пробегает по кнопке','Раз в 3 секунды по кнопке скользит блик, как по стеклу. Спокойно и заметно.',t=>`<button class="bt"><span class="sh2"></span>${t.game}</button>`],
+ ['Метка, как уведомление','Маленький счётчик новых советов. Рука сама тянется его открыть.',t=>`<button class="bt" style="overflow:visible">${t.news}<span class="bd">3</span></button>`],
+ ['Плавающий герой с подсказкой','Круглая кнопка с героем висит в углу на всех страницах сайта, рядом появляется подсказка.',t=>`<div class="bb">${t.hint}</div><div class="fl" role="button" aria-label="Открыть советы">${t.ch}</div>`],
+ ['Окошко выезжает через пару секунд','Один раз за визит герой выезжает сбоку с предложением сыграть. Его легко закрыть.',t=>`<div class="po">${t.ch}<div style="flex:1;font-size:14px;line-height:1.35;font-weight:700">${t.pop}<br><button class="bt">Играть</button></div><button class="px" aria-label="Закрыть">✕</button></div><button class="rp">Показать ещё раз</button>`]];
+let brand='sp',sel=new Set();
+try{sel=new Set(JSON.parse(localStorage.getItem('kn_sel')||'[]'))}catch(e){}
+const g=document.getElementById('grid');
+function draw(){const t=T[brand];g.innerHTML=V.map((v,i)=>`<div class="c v${i+1} ${sel.has(i+1)?'sel':''}" data-i="${i+1}"><h3>${i+1}. ${v[0]}</h3><div class="pg"><div class="ln h"></div><div class="ln" style="width:82%"></div><div class="ln" style="width:68%"></div><div class="ln" style="width:75%"></div>${v[2](t)}</div><p>${v[1]}</p><button class="pick">${sel.has(i+1)?'✓ Нравится':'Нравится'}</button></div>`).join('');popup();sum()}
+function popup(){const c=g.querySelector('.v6');if(!c)return;const p=c.querySelector('.po');p.classList.remove('on');clearTimeout(window.__pt);window.__pt=setTimeout(()=>p.classList.add('on'),1800)}
+function sum(){const a=[...sel].sort();document.getElementById('st').textContent=a.length?'Нравятся варианты: '+a.join(', '):'Пока ничего не отмечено';document.getElementById('st2').textContent=a.length?'Скопируйте выбор и отправьте нам':'Отметьте варианты кнопкой "Нравится"'}
+g.addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;
+ if(e.target.closest('.pick')){const i=+c.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);try{localStorage.setItem('kn_sel',JSON.stringify([...sel]))}catch(_){}c.classList.toggle('sel',sel.has(i));e.target.closest('.pick').textContent=sel.has(i)?'✓ Нравится':'Нравится';sum();return}
+ if(e.target.closest('.px')){c.querySelector('.po').classList.remove('on');return}
+ if(e.target.closest('.rp')){popup()}});
+document.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;brand=b.dataset.b;document.body.classList.toggle('sh',brand==='sh');document.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+document.getElementById('cp').addEventListener('click',async()=>{const a=[...sel].sort();const txt=a.length?'Кнопка на сайт: нравятся варианты '+a.join(', '):'Кнопка на сайт: пока не выбрали';const btn=document.getElementById('cp');try{await navigator.clipboard.writeText(txt);btn.textContent='Скопировано'}catch(_){btn.textContent=txt}setTimeout(()=>btn.textContent='Скопировать выбор',2500)});
+draw();
+}
+</script>
+</body>
+</html>
