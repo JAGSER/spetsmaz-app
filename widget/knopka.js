@@ -22,6 +22,7 @@ var base=':host{all:initial}*{box-sizing:border-box}a{text-decoration:none}'+
 '.bt:hover{background:'+C.acc2+'}.bt:focus-visible{outline:3px solid '+C.acc2+';outline-offset:2px}'+
 '.pl{animation:pulse 1.8s cubic-bezier(.45,0,.55,1) infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}'+
 '.sh{position:absolute;top:0;bottom:0;width:40px;left:-70px;background:rgba(255,255,255,.45);transform:skewX(-20deg);animation:shine 3.4s infinite}@keyframes shine{0%,65%{left:-70px}100%{left:120%}}'+
+'@keyframes shine2{0%,87%{left:-70px}100%{left:120%}}@media (max-width:699px){.sh{animation:shine2 9s infinite}}'+
 '.hd{position:relative}.hd img{position:absolute;display:block}.hd .eb{left:0;top:0;width:100%;height:100%}'+
 '.ee{animation:look 6s cubic-bezier(.45,0,.55,1) infinite}@keyframes look{0%,55%{transform:translate(0,0)}63%,70%{transform:translate(-1.6px,.3px)}77%,84%{transform:translate(1.6px,.3px)}90%,100%{transform:translate(0,0)}}'+
 '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
