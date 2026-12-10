@@ -7,4 +7,4 @@ main{max-width:900px;margin:0 auto;padding:30px 20px 200px}.ph{height:14px;borde
 <main><p class="sw"><a href="?site=spetzmaz">Спецмазь</a><a href="?site=shuster">Доктор Шустер</a></p><p>Пример: кнопка стоит в верхнем меню. На телефоне меню спрятано, там работает элемент в углу.</p>
 <div class="ph" style="width:80%"></div><div class="ph" style="width:65%"></div><div class="ph" style="width:72%"></div><div class="ph" style="width:50%"></div></main>
 <script>const s=new URLSearchParams(location.search).get('site')==='shuster'?'shuster':'spetzmaz';document.getElementById('logo').textContent=s==='shuster'?'Доктор Шустер':'Спецмазь';try{sessionStorage.removeItem('spk_pop');localStorage.removeItem('spk_closed')}catch(e){}
-const x=document.createElement('script');x.src='knopka.js';x.dataset.site=s;x.dataset.href='https://shuster.pomoshnik.ai/?mode='+(s==='shuster'?'mood':'health');document.body.appendChild(x)</script>
+const x=document.createElement('script');x.src='knopka.js?v='+Date.now();x.dataset.site=s;x.dataset.href='https://shuster.pomoshnik.ai/?mode='+(s==='shuster'?'mood':'health');document.body.appendChild(x)</script>
