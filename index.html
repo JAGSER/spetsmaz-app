@@ -737,6 +737,7 @@ function bindSliders(root){root.querySelectorAll('.slider').forEach(el=>{if(el._
  })}
 
 // ================= render =================
+const QP=new URLSearchParams(location.search),EMBED=QP.has('embed');if(EMBED)document.documentElement.classList.add('embed');
 const isDesk=()=>matchMedia('(min-width:1100px)').matches;
 function goZone(){setTimeout(()=>{if(isDesk()){scrollTo({top:0,behavior:'smooth'});return}const t=$('#zonehd');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},isDesk()?50:450)}
 function deskLayout(){const app=$('#app');app.classList.toggle('desk',isDesk());if(!isDesk())return;app.querySelectorAll('.stories,.items').forEach(st=>{if(st.parentNode.classList.contains('stwrap'))return;const w=document.createElement('div');w.className='stwrap';st.before(w);w.append(st);w.insertAdjacentHTML('beforeend','<button class="sta l" aria-label="Назад">‹</button><button class="sta r" aria-label="Вперёд">›</button>');const upd=()=>{w.classList.toggle('atl',st.scrollLeft<4);w.classList.toggle('atr',st.scrollLeft+st.clientWidth>st.scrollWidth-4)};st.addEventListener('scroll',upd,{passive:true});setTimeout(upd,50);w.querySelectorAll('.sta').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();st.scrollBy({left:(b.classList.contains('l')?-1:1)*st.clientWidth*.8,behavior:'smooth'})}))});const h=app.querySelector(':scope>header'),nv=app.querySelector(':scope>nav');if(h&&nv)h.appendChild(nv);const b=app.querySelector('main>.box.bm,main>.box.shelves');if(b){const a=document.createElement('aside');a.appendChild(b);app.appendChild(a);app.classList.add('has-aside');fitAside();setTimeout(fitAside,700)}else app.classList.remove('has-aside')}
@@ -767,7 +768,7 @@ function cardHTML(p,hl){const f=st().favs.includes(p.id);const isNew=App.prevVis
 function mpRow(pr,pid){const l=Object.keys(MP).filter(k=>pr[k]);if(!l.length)return'';return `<div class="mp">Купить: ${l.map(k=>`<a href="${esc(pr[k])}" target="_blank" rel="noopener" data-mp="${k}" data-pid="${pid}">${MP[k]}</a>`).join(' · ')}</div>`}
 function highlight(s,q){const t=esc(s);if(!q)return t;const words=q.trim().split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!words.length)return t;return t.replace(new RegExp('('+words.join('|')+')','gi'),'<mark>$1</mark>')}
 function viewFeed(){const m=mode();const ps=visiblePosts(m);const stories=ps.filter(p=>p.story&&(p.slides||[]).length);
- let h='';if(!isStandalone()&&!st().instHide)h+=`<div class="inst"><div><b>📲 Установите приложение</b><div class="muted" style="font-size:calc(14px*var(--fz,1))">Значок на экране телефона</div></div><div class="row"><button class="btn sm" data-act="install">Установить</button><button class="x" data-act="insthide" aria-label="Скрыть">✕</button></div></div>`;
+ let h='';if(!isStandalone()&&!EMBED&&!st().instHide)h+=`<div class="inst"><div><b>📲 Установите приложение</b><div class="muted" style="font-size:calc(14px*var(--fz,1))">Значок на экране телефона</div></div><div class="row"><button class="btn sm" data-act="install">Установить</button><button class="x" data-act="insthide" aria-label="Скрыть">✕</button></div></div>`;
  if(stories.length)h+=`<div class="stories">${stories.map(p=>`<div class="story ${st().seenStories.includes(p.id)?'seen':''}" data-story="${p.id}"><div class="ring"><img src="${esc(p.slides[0].type==='image'?p.slides[0].src:p.slides[0].poster)}"></div><span>${esc(p.title)}</span></div>`).join('')}</div>`;
  if(m==='health')h+=bodyMapHTML();else h+=shelfHTML(ps);
  let list=ps;if(m==='health'&&App.bodyZone)list=ps.filter(p=>(p.zones||[]).includes(App.bodyZone));
@@ -1238,7 +1239,7 @@ window.addEventListener('hashchange',()=>{Store.isAdmin=location.hash==='#admin'
 // ================= boot =================
 (async()=>{Store.state=Object.assign(defState(),LS.get('sm_state',{}));applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyTheme();render()})}catch(e){}document.body.classList.toggle('mood',Store.state.mode==='mood');render();
  App.prevVisit=st().lastVisit||0;st().lastVisit=Date.now();saveState();
- loadAnims();await initStore();Store.booted=true;setMode(st().mode||'health');if(!st().onb)setTimeout(onboarding,700);setTimeout(()=>{const b=document.querySelector('[data-act=bell]');if(b&&b.querySelector('b'))b.classList.add('ring')},600);
+ loadAnims();await initStore();Store.booted=true;{const qm=QP.get('mode');setMode(qm==='health'||qm==='mood'?qm:(st().mode||'health'))}if(!st().onb)setTimeout(onboarding,700);setTimeout(()=>{const b=document.querySelector('[data-act=bell]');if(b&&b.querySelector('b'))b.classList.add('ring')},600);
  const tb=document.createElement('button');tb.className='totop';tb.dataset.act='top';tb.setAttribute('aria-label','Наверх');tb.textContent='↑';document.body.appendChild(tb);addEventListener('scroll',()=>tb.classList.toggle('show',scrollY>900),{passive:true});
  if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}})();
 </script>
