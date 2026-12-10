@@ -60,15 +60,14 @@ function floating(inMenu){
  '.po .go{display:inline-block;background:'+C.acc+';color:#fff;border-radius:20px;padding:9px 16px;font-size:14px}'+
  '.px{align-self:flex-start;border:0;background:none;color:#888;font:400 20px/1 system-ui;width:32px;height:32px;cursor:pointer;flex:none}'+
  '@media (max-width:699px){.w{right:14px;bottom:14px}'+(site==='sp'?'.fb,.tp{display:none}.fl{display:grid}.cl{display:block!important}.bb{display:block!important}':'.fb{padding:12px 18px;font-size:14px}')+'}'+
- (inMenu?'.fb,.tp{display:none!important}':'');
+ (inMenu?(site==='sh'?'@media (min-width:700px){.fb{display:none!important}}':'.fb,.tp{display:none!important}'):'');
  var h='<div class="w f">';
  if(site==='sp'){
   if(!inMenu)h+='<div class="tp">'+head(60)+'</div>';
   h+=btn().replace('class="bt','class="bt fb');
-  var closed=+LS.get('spk_closed')||0;
-  if(Date.now()-closed>3*864e5)h+='<a class="fl" href="'+esc(href)+'" aria-label="Советы и игры"><img alt="" src="'+B+'man_r.png"></a><button class="cl" aria-label="Скрыть">✕</button><div class="bb">'+esc(C.hint)+'</div>';
+  h+='<a class="fl" href="'+esc(href)+'" aria-label="Советы и игры"><img alt="" src="'+B+'man_r.png"></a><div class="bb">'+esc(C.hint)+'</div>';
  }else{
-  if(!inMenu)h+=btn().replace('class="bt','class="bt fb');
+  h+=btn().replace('class="bt','class="bt fb');
   h+='<div class="po" role="dialog" aria-label="Предложение"><img alt="" src="'+B+'panda.png"><div style="flex:1"><p>'+esc(C.popup)+'</p><a class="go" href="'+esc(href)+'">Играть</a></div><button class="px" aria-label="Закрыть">✕</button></div>';
  }
  h+='</div>';
@@ -77,7 +76,6 @@ function floating(inMenu){
   /* подсказка "Где болит?" через 8 с, потом раз в 45 с, держится 6 с; герой подпрыгивает только вместе с ней */
   var show=function(){w.classList.add('hint','go');setTimeout(function(){w.classList.remove('hint')},6000);setTimeout(function(){w.classList.remove('go')},3000)};
   setTimeout(function(){show();setInterval(show,45000)},8000);
-  r.querySelector('.cl').addEventListener('click',function(){LS.set('spk_closed',Date.now());host.remove()});
  }
  if(site==='sh'){
   /* окошко "Крутани колесо" через 25 с, один раз за визит */
